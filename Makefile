@@ -90,7 +90,12 @@ agent-verify:
 .PHONY: omniwm
 
 omniwm: macos-only symlink-macos karabiner
+	python3 $(ROOT)macos/native-menu/install.py
 	python3 $(ROOT)macos/window-manager.py
+
+.PHONY: native-menu
+native-menu: macos-only
+	python3 $(ROOT)macos/native-menu/install.py
 
 macos-only:
 	@test "$$(uname)" = Darwin || { echo 'This target requires macOS' >&2; exit 1; }

@@ -1,0 +1,29 @@
+-- SPDX-License-Identifier: GPL-2.0-only
+-- Copyright (C) 2026 OmniNull — https://github.com/OmniNull/OmniWM
+
+local look = require("../lib/look")
+local wifi = require("../lib/wifi")
+
+local native = require("../lib/native-menu")
+
+function render(ctx)
+    local state = wifi.state(ctx)
+    if not state then
+        return ui.box{ w = 0, h = 0 }
+    end
+    local behaviour = { onClick = function(current) native.open(current, "wifi") end, help = ctx.state.nativeMenuError or state.help }
+    local button = look.wifiBar and look.wifiBar(ctx, state)
+    if not button then
+        local props = table.clone(behaviour)
+        props[1] = wifi.glyph(state, 16 * look.scale(ctx))
+        button = look.bar(ctx, props)
+    end
+    for key, value in behaviour do
+        button[key] = value
+    end
+    return button
+end
+
+function popout(ctx)
+    return wifi.popout(ctx)
+end

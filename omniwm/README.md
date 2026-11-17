@@ -100,8 +100,8 @@ Hidden Bar needs macOS 27+. Focus borders are enabled at 2 points in Rosé Pine 
 OmniWM 0.8.0 uses settings schema 5 and IPC protocol 22; keep `omniwmctl` updated
 alongside the app. OmniShell layout and appearance overrides belong in
 `shell/shell.toml`, under `profiles.default`; the profile currently selects Rosé Pine
-and adds Bluetooth beside Wi-Fi in the default widget layout. Both widgets open
-their built-in popouts when clicked. The style's bar settings take precedence
+and orders shared controls like the native menu bar. Wi-Fi, Bluetooth and
+notifications use the native panels described below. The style's bar settings take precedence
 over matching keys in `settings.toml`. OmniWM manages `shell/default/` during upgrades;
 use profile overrides or ejected widget copies for customizations.
 
@@ -127,3 +127,27 @@ emulator reuse, bar placement, display reconnects, and login startup.
 [Configuration](https://omniwm.app/config/configuration/) ·
 [Compatibility](https://omniwm.app/help/known-limitations/) ·
 [v0.8.0 source](https://github.com/OmniNull/OmniWM/tree/v0.8.0)
+
+## Native popouts
+
+Wi-Fi and Bluetooth open Apple's native panels; notifications toggles native
+Notification Center using Fn+N. Other widgets keep their existing popouts.
+Shared controls follow native icon order, but panel positions remain macOS-controlled.
+The notification button does not read OmniWM's notification database or show its count.
+
+`make omniwm` installs the helper, or run `make native-menu` separately. Building
+requires Xcode command-line tools. In **System Settings → Privacy & Security →
+Accessibility**, add and enable `~/Applications/Dotfiles Native Menu.app`.
+After a rebuild, remove and re-add the app if its permission stops working.
+Unchanged setup runs preserve the existing app and signature.
+
+The helper runs in the background without activating, preserving focus and cursor
+position. It only accepts these three controls; no provider trust or Automation
+grant is needed. Overrides live in `shell/widgets/`, outside managed `shell/default/`.
+Binaries, permissions and diagnostics stay outside Git. The last submitted action
+or error is at `~/.local/state/dotfiles/native-menu/last-result.json`; success means
+submission, not confirmation that a panel stayed open.
+
+After granting permission, check all three buttons open native panels, remain
+interactive and close normally. To undo, remove the three widget overrides,
+`shell/lib/native-menu.luau` and the helper app after quitting it.
