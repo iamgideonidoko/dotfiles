@@ -3,7 +3,9 @@
 
 [profiles.default]
 theme = "rose-pine"
-trailing = ["media", "notifications", "volume", "wifi", "bluetooth", "battery-details", "control-center", "system-stats", "clock"]
+# Shared controls follow the native menu bar order.
+# Native Focus sits between media and Bluetooth; no bar action is available yet.
+trailing = ["notifications", "volume", "system-stats", "media", "bluetooth", "battery-details", "wifi", "control-center", "clock"]
 
 [profiles.default.hiddenBar]
 enabled = true
