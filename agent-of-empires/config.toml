@@ -7,17 +7,16 @@ auto_stop_idle_secs = 3600
 compaction_reminder = false
 compaction_reminder_percent = 75
 default_agent = "aoe-agent"
-default_new_session_view = "auto"
 max_concurrent_workers = 100
 node_path = ""
 notice_display = "persistent"
 notice_timeout_secs = 10
-offer_structured_in_new_session = false
 rate_limit_auto_resume = false
 replay_events = 0
 restrict_agents = false
 show_tool_durations = true
 silent_orphan_grace_secs = 120
+structured_view = "off"
 wrap_tool_output = false
 
 [auth]
@@ -69,7 +68,6 @@ click_action = "live_send"
 confirm_before_quit = true
 confirm_delete = true
 conversation_summary = false
-daemon_sidebar = true
 default_attach_mode = "live_send"
 default_tool = "codex"
 delete_to_trash = true
@@ -93,7 +91,7 @@ row_tag = "branch"
 scratch_smart_rename = "inherit"
 session_id_poller_max_threads = 50
 show_activity_age = true
-show_diagnostics_pane = true
+show_diagnostics_pane = false
 show_session_colors = true
 show_shortcut_bar = false
 show_tips = false
@@ -115,6 +113,7 @@ auto_propagate = false
 
 [sound]
 browser_enabled = true
+browser_volume = 1.0
 enabled = true
 on_approval = "gem.wav"
 on_error = "error.wav"
@@ -123,7 +122,7 @@ on_running = "start.wav"
 on_start = "start.wav"
 on_waiting = "waiting.wav"
 server_enabled = true
-volume = 1.5
+server_volume = 1.5
 
 [status_hooks]
 enabled = false
