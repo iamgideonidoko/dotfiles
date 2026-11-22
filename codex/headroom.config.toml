@@ -1,0 +1,9 @@
+# The cxh wrapper uses lossless compression, so retrieval tools are unnecessary.
+# Uncomment these blocks only when deliberately testing CCR instead of lossless mode.
+# [mcp_servers.headroom]
+# command = "headroom"
+# args = ["mcp", "serve"]
+# enabled = true
+#
+# [mcp_servers.headroom.env]
+# HEADROOM_PROXY_URL = "http://127.0.0.1:8788"

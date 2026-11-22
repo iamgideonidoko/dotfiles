@@ -1,0 +1,15 @@
+[mcp_servers.notion]
+url = "https://mcp.notion.com/mcp"
+enabled = true
+
+[mcp_servers.atlassian]
+url = "https://mcp.atlassian.com/v2/mcp"
+enabled = true
+
+[mcp_servers.jam]
+url = "https://mcp.jam.dev/mcp"
+enabled = true
+
+[mcp_servers.slack]
+url = "https://mcp.slack.com/mcp"
+enabled = true

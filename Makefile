@@ -61,26 +61,27 @@ mise:
 agent-config:
 	bash $(ROOT)codex/render-agents.sh
 
-agent-optimize: agent-config
+agent-optimize:
 	@command -v rtk >/dev/null || { echo 'rtk not found; install it first' >&2; exit 1; }
-	@command -v headroom >/dev/null || { echo 'headroom not found; install it first' >&2; exit 1; }
-	headroom install apply --scope user --providers manual --target codex
-	rtk init --global --codex
+	python3 $(ROOT)codex/configure.py
 	$(MAKE) agent-verify
 
 agent-verify:
 	@command -v rtk >/dev/null || { echo 'rtk not found' >&2; exit 1; }
-	@command -v headroom >/dev/null || { echo 'headroom not found' >&2; exit 1; }
-	@headroom_python="$$(head -n1 "$$(command -v headroom)" | sed 's/^#!//')"; "$$headroom_python" -c 'import fastapi' || { echo "Headroom proxy dependencies missing; run: uv tool install --python 3.13 --upgrade 'headroom-ai[proxy,mcp,code]'" >&2; exit 1; }
-	@headroom install status | rg -q '^Status: +running$$' || { echo 'Headroom proxy is not running' >&2; exit 1; }
-	@test -f "$$HOME/.codex/AGENTS.md"
-	@test -r "$$HOME/.codex/RTK.md"
-	@rg -q "^@$$HOME/\.codex/RTK\.md$$" "$$HOME/.codex/AGENTS.md"
-	@rg -q "^@$$HOME/\.agents/skills/caveman/SKILL\.md$$" "$$HOME/.codex/AGENTS.md"
-	@rg -q "^@$$HOME/\.agents/skills/ponytail/SKILL\.md$$" "$$HOME/.codex/AGENTS.md"
-	rtk --version
-	headroom --version
-	@echo 'agent-verify: OK'
+	python3 $(ROOT)codex/configure.py --check
+
+.PHONY: headroom-update headroom-verify agent-test agent-usage
+headroom-update:
+	uv tool install --python 3.13 --upgrade 'headroom-ai[proxy,mcp,code]==0.45.0'
+
+headroom-verify:
+	python3 $(ROOT)codex/verify-headroom.py
+
+agent-test:
+	python3 $(ROOT)codex/test-configure.py
+
+agent-usage:
+	python3 $(ROOT)codex/usage.py
 
 # ╭────────────────╮
 # │ MACOS SPECIFIC │
