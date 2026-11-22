@@ -60,7 +60,7 @@ brew "spicetify-cli"
 brew "ffmpeg"
 brew "yt-dlp"
 brew "rtk" # rtk init -g --codex
-# headroom # uv tool install --python 3.13 "headroom-ai[all]"
+# headroom # Optional: make headroom-update
 # posting # uv tool install posting
 ##############################################################################
 cask "ghostty" # Terminal emulator

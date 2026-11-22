@@ -159,7 +159,16 @@ alias c='clear'
 alias python='python3'
 alias history='history -30'
 alias x='exit'
-alias cx='headroom wrap codex --no-proxy'
+alias cx='env -u OPENAI_BASE_URL codex'
+alias cxe='env -u OPENAI_BASE_URL codex -p economy'
+alias cxd='env -u OPENAI_BASE_URL codex -p deep'
+alias cxw='env -u OPENAI_BASE_URL codex -p work'
+cxh() {
+  HEADROOM_MODE=cache HEADROOM_TELEMETRY=off HEADROOM_LOSSLESS=1 \
+    HEADROOM_NO_READ_LIFECYCLE=1 \
+    HEADROOM_DISABLE_KOMPRESS=1 HEADROOM_DISABLE_KOMPRESS_FALLBACK=1 \
+    headroom wrap codex --port 8788 --no-mcp --code-memory serena -- -p headroom "$@"
+}
 alias b='terminal-browser'
 
 # kanata-bin ships `kanata` without command actions. This config uses command
@@ -244,12 +253,3 @@ fi
 if command -v mise &>/dev/null; then
   eval "$(mise activate zsh)"
 fi
-
-# >>> headroom persistent env >>>
-export HEADROOM_PORT="8787"
-export HEADROOM_HOST="127.0.0.1"
-export HEADROOM_MODE="cache"
-export HEADROOM_BACKEND="anthropic"
-export HEADROOM_TELEMETRY="off"
-export OPENAI_BASE_URL="http://127.0.0.1:8787/v1"
-# <<< headroom persistent env <<<
