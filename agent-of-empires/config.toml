@@ -106,7 +106,17 @@ unread_indicator = true
 yolo_mode_default = true
 
 [session.agent_command_override]
-codex = "headroom wrap codex --no-proxy"
+codex = "env -u OPENAI_BASE_URL codex"
+
+[session.custom_agents]
+cxe = "env -u OPENAI_BASE_URL codex -p economy"
+cxd = "env -u OPENAI_BASE_URL codex -p deep"
+cxw = "env -u OPENAI_BASE_URL codex -p work"
+
+[session.agent_detect_as]
+cxe = "codex"
+cxd = "codex"
+cxw = "codex"
 
 [skills]
 auto_propagate = false
