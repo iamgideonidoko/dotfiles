@@ -70,6 +70,14 @@
       "name": "web-technique-to-skill",
       "source": "MengTo/Skills",
       "installSource": "https://github.com/MengTo/Skills/tree/main/agent-skills/codex/web-technique-to-skill"
+    },
+    {
+      "name": "humanizer",
+      "source": "blader/humanizer"
+    },
+    {
+      "name": "logo-design",
+      "source": "kaankiziltug/logo-design-skill"
     }
   ]
 }
