@@ -163,6 +163,10 @@ alias cx='env -u OPENAI_BASE_URL codex'
 alias cxe='env -u OPENAI_BASE_URL codex -p economy'
 alias cxd='env -u OPENAI_BASE_URL codex -p deep'
 alias cxw='env -u OPENAI_BASE_URL codex -p work'
+alias codex-economy='cxe'
+alias codex-deep='cxd'
+alias codex-work='cxw'
+alias codex-headroom='cxh'
 cxh() {
   HEADROOM_MODE=cache HEADROOM_TELEMETRY=off HEADROOM_LOSSLESS=1 \
     HEADROOM_NO_READ_LIFECYCLE=1 \

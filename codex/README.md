@@ -20,18 +20,18 @@ user configuration, comments out unused MCP registrations, installs RTK's Codex
 hook, and copies the optional profiles. Existing authentication, project trust,
 permission hooks, browser tools, and document plugins are preserved.
 
-| Command | Purpose |
-| --- | --- |
-| `cx` | Direct Codex using the existing everyday model |
-| `cxe` | Economy: Luna for focused tasks |
-| `cxd` | Deep: Astra for difficult tasks |
-| `cxw` | Everyday model with Notion, Atlassian, Jam, and Slack |
-| `cxh` | Optional lossless Headroom proxy; no retrieval MCP |
+| Command | Shortcut | Purpose |
+| --- | --- | --- |
+| `codex` | `cx` | Direct Codex using the existing everyday model |
+| `codex-economy` | `cxe` | Economy: Luna for focused tasks |
+| `codex-deep` | `cxd` | Deep: Astra for difficult tasks |
+| `codex-work` | `cxw` | Everyday model with Notion, Atlassian, Jam, and Slack |
+| `codex-headroom` | `cxh` | Optional lossless Headroom proxy; no retrieval MCP |
 
 These aliases take normal Codex arguments. Restart the shell or source `.zshrc`
 after changing aliases. Restart Codex sessions to refresh instructions and MCPs.
-AoE's new-session agent picker also exposes `cxe`, `cxd`, and `cxw` as named
-Codex commands. Select `codex` for the everyday mode. The custom entries use full
+AoE's new-session agent picker uses `codex-economy`, `codex-deep`, `codex-work`,
+and `codex-headroom`. Select `codex` for the everyday mode. The custom entries use full
 commands rather than relying on shell alias expansion. They target terminal
 sessions; inherited ACP adapters do not execute the wrapper command.
 Profiles are separate `~/.codex/<name>.config.toml` files. Academic MCP blocks

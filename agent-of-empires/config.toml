@@ -109,14 +109,22 @@ yolo_mode_default = true
 codex = "env -u OPENAI_BASE_URL codex"
 
 [session.custom_agents]
-cxe = "env -u OPENAI_BASE_URL codex -p economy"
-cxd = "env -u OPENAI_BASE_URL codex -p deep"
-cxw = "env -u OPENAI_BASE_URL codex -p work"
+codex-economy = "env -u OPENAI_BASE_URL codex -p economy"
+codex-deep = "env -u OPENAI_BASE_URL codex -p deep"
+codex-work = "env -u OPENAI_BASE_URL codex -p work"
+codex-headroom = "env HEADROOM_MODE=cache HEADROOM_TELEMETRY=off HEADROOM_LOSSLESS=1 HEADROOM_NO_READ_LIFECYCLE=1 HEADROOM_DISABLE_KOMPRESS=1 HEADROOM_DISABLE_KOMPRESS_FALLBACK=1 headroom wrap codex --port 8788 --no-mcp --code-memory serena -- -p headroom"
 
 [session.agent_detect_as]
-cxe = "codex"
-cxd = "codex"
-cxw = "codex"
+codex-economy = "codex"
+codex-deep = "codex"
+codex-work = "codex"
+codex-headroom = "codex"
+
+[session.agent_execution_as]
+codex-headroom = "codex"
+
+[session.agent_config_dir]
+codex-headroom = "~/.codex"
 
 [skills]
 auto_propagate = false
