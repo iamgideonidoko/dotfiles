@@ -35,9 +35,11 @@ and `codex-headroom`. Select `codex` for the everyday mode. The custom entries u
 commands rather than relying on shell alias expansion. They target terminal
 sessions; inherited ACP adapters do not execute the wrapper command.
 Profiles are separate `~/.codex/<name>.config.toml` files. Academic MCP blocks
-remain commented in the base config for manual restoration. Caveman and Ponytail
-remain installed and load when invoked or relevant, rather than through global
-imports. Standard speed remains the default; stronger models are opt-in.
+remain commented in the base config for manual restoration. Global instructions
+load Caveman and Ponytail (full) at the start of every session. Each skill can be
+disabled for the session as described in its instructions. Caveman applies to
+chat; documents and code retain normal prose. Standard speed remains the default;
+stronger models are opt-in.
 
 `make agent-test` checks the configuration transformation without changing user
 files. `make agent-verify` checks the applied configuration and exercises RTK's rewrite hook. Headroom
