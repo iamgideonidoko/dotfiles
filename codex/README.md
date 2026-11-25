@@ -25,7 +25,7 @@ permission hooks, browser tools, and document plugins are preserved.
 | `codex` | `cx` | Direct Codex using the existing everyday model |
 | `codex-economy` | `cxe` | Economy: Luna for focused tasks |
 | `codex-deep` | `cxd` | Deep: Astra for difficult tasks |
-| `codex-work` | `cxw` | Everyday model with Notion, Atlassian, Jam, and Slack |
+| `codex-work` | `cxw` | Everyday model with Notion, Atlassian, Jam, Slack, and Figma |
 | `codex-headroom` | `cxh` | Optional lossless Headroom proxy; no retrieval MCP |
 
 These aliases take normal Codex arguments. Restart the shell or source `.zshrc`
