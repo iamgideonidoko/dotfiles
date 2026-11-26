@@ -25,22 +25,8 @@ make macos-setup
 make omarchy-setup
 ```
 
-[Kanata setup and Hyper layers](./kanata/README.md)
+## Configuration guides
 
-## mise
-
-`mise/config.toml` contains shared runtime pins and tools for both platforms.
-Omarchy supplies its bundled CLI defaults through `/etc/mise/conf.d/`.
-On macOS, `symlink-macos.sh` also links `macos/mise/tools.toml` to
-`~/.config/mise/conf.d/tools.toml` for Codex, GitHub CLI, OpenCode, and ghui.
-
-After pulling these changes on macOS, run:
-
-```sh
-make symlink-macos
-make mise
-```
-
-Add macOS CLI defaults to `macos/mise/tools.toml`; add cross-platform tools and
-runtime pins to `mise/config.toml`. Run `mise upgrade` on macOS to update tools
-that track `latest`. Omarchy manages its agent CLI automatic update settings.
+- [mise runtimes and platform defaults](./mise/README.md)
+- [Omarchy package manifests](./omarchy/README.md)
+- [Kanata setup and Hyper layers](./kanata/README.md)
