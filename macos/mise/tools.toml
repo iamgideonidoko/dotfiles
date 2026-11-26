@@ -1,0 +1,6 @@
+# CLI defaults for macOS. Omarchy supplies these through /etc/mise/conf.d/.
+[tools]
+codex = "latest"
+gh = "latest"
+opencode = "latest"
+"npm:@kitlangton/ghui" = "latest"

@@ -96,6 +96,7 @@ link "$repo_dir/lazydocker/config.yml" ~/.config/lazydocker/config.yml
 link "$repo_dir/git/config" ~/.config/git/config
 link "$repo_dir/git/ignore" ~/.config/git/ignore
 link "$repo_dir/mise/config.toml" ~/.config/mise/config.toml
+link "$repo_dir/macos/mise/tools.toml" ~/.config/mise/conf.d/tools.toml
 link "$repo_dir/rainfrog/rainfrog_config.toml" ~/.config/rainfrog/rainfrog_config.toml
 link "$repo_dir/kact/kact.toml" ~/.config/kact/kact.toml
 bash "$repo_dir/codex/render-agents.sh"
