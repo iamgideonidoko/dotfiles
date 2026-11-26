@@ -44,7 +44,38 @@ install_executors() {
   done < "$repo_dir/omarchy/executors.tsv"
 }
 
+update_packages() {
+  local source package installed known answer
+  local base_dir="${OMARCHY_PATH:-/usr/share/omarchy}/install"
+  local -a base_files=("$base_dir"/*.packages)
+  [[ -f ${base_files[0]} ]] || { echo "Cannot find Omarchy package lists in $base_dir" >&2; return 1; }
+  known=$(cat "${base_files[@]}"; packages packages.pacman; packages packages.aur; packages packages.drop)
+  known=$(printf '%s\n' "$known" | sed 's/[[:space:]]*#.*$//; s/^[[:space:]]*//; s/[[:space:]]*$//; /^[[:space:]]*$/d')
+  for source in pacman aur; do
+    if [[ $source == pacman ]]; then
+      installed=$(pacman -Qqen) || return
+    else
+      installed=$(pacman -Qqem) || return
+    fi
+    while IFS= read -r package; do
+      [[ -n $package ]] || continue
+      grep -Fxq -- "$package" <<< "$known" && continue
+      printf 'Add %s to omarchy/packages.%s? [y/N] ' "$package" "$source"
+      read -r answer <&3 || { printf '\nReview stopped.\n'; return 1; }
+      case "$answer" in
+        y|Y|yes|YES)
+          printf '%s\n' "$package" >> "$repo_dir/omarchy/packages.$source"
+          known+=$'\n'"$package"
+          ;;
+      esac
+    done <<< "$installed"
+  done
+}
+
 case "${1:-}" in
+  update)
+    update_packages 3<&0
+    ;;
   install)
     install_packages pacman
     install_packages aur
@@ -68,7 +99,7 @@ case "${1:-}" in
     done < <(pacman -Qqe | sort)
     ;;
   *)
-    echo "Usage: $0 {install|clean|audit}" >&2
+    echo "Usage: $0 {install|clean|audit|update}" >&2
     exit 64
     ;;
 esac

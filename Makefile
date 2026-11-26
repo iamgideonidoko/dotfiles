@@ -146,7 +146,7 @@ svim-verify:
 # │ OMARCHY SPECIFIC │
 # ╰──────────────────╯
 
-.PHONY: omarchy-only omarchy-symlink omarchy-install omarchy-clean omarchy-audit omarchy-setup hyprland-reload omarchy-reload kanata-setup kanata-restart
+.PHONY: omarchy-only omarchy-symlink omarchy-install omarchy-update omarchy-clean omarchy-audit omarchy-setup hyprland-reload omarchy-reload kanata-setup kanata-restart
 
 omarchy-only:
 	@test "$$(uname)" = Linux && command -v omarchy >/dev/null || { echo 'This target requires Omarchy' >&2; exit 1; }
@@ -156,6 +156,9 @@ omarchy-symlink omarchy-install omarchy-clean omarchy-audit omarchy-setup hyprla
 omarchy-symlink:
 	chmod +x ./symlink-omarchy.sh
 	./symlink-omarchy.sh
+
+omarchy-update: omarchy-only
+	bash ./omarchy-packages.sh update
 
 omarchy-install:
 	chmod +x ./omarchy-packages.sh
