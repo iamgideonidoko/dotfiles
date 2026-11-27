@@ -30,8 +30,8 @@ install_packages() {
 }
 
 install_executors() {
-  local name verify_command install_command
-  while IFS=$'\t' read -r name verify_command install_command; do
+  local name verify_command install_command update_command
+  while IFS=$'\t' read -r name verify_command install_command update_command; do
     [[ -z $name || $name == \#* ]] && continue
     [[ -n $verify_command && -n $install_command ]] || { echo "Invalid executor entry: $name" >&2; return 1; }
     if bash -o pipefail -c "$verify_command" >/dev/null 2>&1; then
@@ -44,37 +44,47 @@ install_executors() {
   done < "$repo_dir/omarchy/executors.tsv"
 }
 
-update_packages() {
-  local source package installed known answer
-  local base_dir="${OMARCHY_PATH:-/usr/share/omarchy}/install"
-  local -a base_files=("$base_dir"/*.packages)
-  [[ -f ${base_files[0]} ]] || { echo "Cannot find Omarchy package lists in $base_dir" >&2; return 1; }
-  known=$(cat "${base_files[@]}"; packages packages.pacman; packages packages.aur; packages packages.drop)
-  known=$(printf '%s\n' "$known" | sed 's/[[:space:]]*#.*$//; s/^[[:space:]]*//; s/[[:space:]]*$//; /^[[:space:]]*$/d')
-  for source in pacman aur; do
-    if [[ $source == pacman ]]; then
-      installed=$(pacman -Qqen) || return
-    else
-      installed=$(pacman -Qqem) || return
+update_executors() {
+  local name verify_command install_command update_command
+  while IFS=$'\t' read -r name verify_command install_command update_command; do
+    [[ -z $name || $name == \#* ]] && continue
+    [[ -n $verify_command && -n $install_command ]] || {
+      echo "Invalid executor entry: $name" >&2; return 1;
+    }
+    [[ -n $update_command ]] || continue
+    if ! bash -o pipefail -c "$verify_command" >/dev/null 2>&1; then
+      printf 'Skipping %s (not installed or verification failed)\n' "$name"
+      continue
     fi
+    printf 'Updating %s\n' "$name"
+    bash -o pipefail -c "$update_command"
+    bash -o pipefail -c "$verify_command" >/dev/null 2>&1 || {
+      echo "$name update did not pass verification" >&2; return 1;
+    }
+  done < "$repo_dir/omarchy/executors.tsv"
+}
+
+update_packages() {
+  local source package
+  local -a installed=()
+  for source in pacman aur; do
     while IFS= read -r package; do
-      [[ -n $package ]] || continue
-      grep -Fxq -- "$package" <<< "$known" && continue
-      printf 'Add %s to omarchy/packages.%s? [y/N] ' "$package" "$source"
-      read -r answer <&3 || { printf '\nReview stopped.\n'; return 1; }
-      case "$answer" in
-        y|Y|yes|YES)
-          printf '%s\n' "$package" >> "$repo_dir/omarchy/packages.$source"
-          known+=$'\n'"$package"
-          ;;
-      esac
-    done <<< "$installed"
+      if pacman -Q -- "$package" >/dev/null 2>&1; then
+        installed+=("$package")
+      else
+        printf 'Skipping %s (not installed)\n' "$package"
+      fi
+    done < <(packages "packages.$source")
   done
+  ((${#installed[@]})) || { echo 'No installed manifest packages to update.'; return 0; }
+  yay -S --needed -- "${installed[@]}"
 }
 
 case "${1:-}" in
   update)
-    update_packages 3<&0
+    update_packages
+    mise upgrade
+    update_executors
     ;;
   install)
     install_packages pacman

@@ -9,18 +9,26 @@ Run these commands from the repository root.
 - `packages.drop`: packages to remove.
 - `executors.tsv`: tools with custom installation and verification commands.
 
-## Refresh manifests
+## Update installed packages
 
 ```sh
 make omarchy-update
 ```
 
-Reviews explicitly installed packages missing from your manifests. It excludes
-Omarchy's bundled package lists and `packages.drop`, asks before appending each
-package to `packages.pacman` or `packages.aur`, and preserves existing entries
-and comments. Review `git diff` afterward.
+Updates installed packages listed in `packages.pacman` and `packages.aur` using
+`yay -S --needed`. Missing packages are skipped; manifests are never modified.
+Package manager confirmation prompts remain enabled.
 
-This command does not upgrade packages. Use `omarchy update` for system upgrades.
+Repository packages use the current local sync database. This command does not
+refresh repository databases or perform a full system upgrade. Use `omarchy update`
+for regular system upgrades. The target also runs `mise upgrade`, respecting configured version ranges and
+exact pins, then updates installed custom executors with an explicit update
+command. It stops if an update fails.
+
+`executors.tsv` uses tab-separated name, verification command, installation
+command, and optional update command columns. AoE uses `aoe update`, Posting uses
+`uv tool upgrade posting`, and GitHub extensions update individually. Entries
+without an update command (skills, Codex optimization, and AoE sounds) are skipped.
 
 ## Apply manifests
 
