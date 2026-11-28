@@ -10,3 +10,11 @@ Read context relevant to the task; narrow searches before expanding them.
 Use RTK for supported noisy commands. Use unfiltered output when exact content matters.
 Run focused validation; expand it when failures or risks justify it.
 Report the result, validation, and material limitations without repeating the work log.
+
+Design routing (load only what the task needs):
+- Impeccable is the primary design authority for interfaces.
+- For creative interface projects, use Taste (`design-taste-frontend`) first for visual direction, experimental layouts, and expressive motion, then Impeccable for critique and refinement.
+- For product interfaces, prioritize Impeccable and apply Taste selectively when creative exploration serves the brief.
+- Use `canvas-design` for static graphics, posters, and PDF/PNG compositions.
+- The brief, accessibility, usability, and established design system override skill defaults. Preserve intentional creative choices; avoid generic aesthetics and needless complexity.
+- Reuse context and validation across skills; do not repeat equivalent reads or checks unless changes invalidate them.

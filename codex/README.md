@@ -41,6 +41,16 @@ disabled for the session as described in its instructions. Caveman applies to
 chat; documents and code retain normal prose. Standard speed remains the default;
 stronger models are opt-in.
 
+Design skills load by task: creative interface projects use Taste
+(`design-taste-frontend`) first, then Impeccable for critique and refinement.
+Product interfaces prioritize Impeccable, with Taste applied selectively.
+Canvas Design handles static graphics.
+Taste includes a substantial reference library, an asset kit, and browser gates;
+it is not an extra pass on every UI edit. Its scripts need Node 22+ and Chrome,
+Edge, or Chromium; ffmpeg is optional. The project brief and design system take
+precedence over skill defaults. Reuse shared context and checks to avoid duplicate
+work. Restore these skills with `make skills-install`.
+
 `make agent-test` checks the configuration transformation without changing user
 files. `make agent-verify` checks the applied configuration and exercises RTK's rewrite hook. Headroom
 is optional: `make headroom-update` installs the pinned release, and
