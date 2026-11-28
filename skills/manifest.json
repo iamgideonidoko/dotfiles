@@ -5,6 +5,14 @@
   ],
   "skills": [
     {
+      "name": "canvas-design",
+      "source": "anthropics/skills"
+    },
+    {
+      "name": "design-taste-frontend",
+      "source": "Leonxlnx/taste-skill"
+    },
+    {
       "name": "ponytail",
       "source": "dietrichgebert/ponytail"
     },
