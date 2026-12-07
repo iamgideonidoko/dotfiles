@@ -154,6 +154,9 @@ the desired display before clicking the bell. Empty external displays remain a
 limitation: the tested native actions and invisible focus anchors did not reliably
 target them. The helper does not move the pointer or change app focus.
 
+The center window title truncates with an ellipsis at rest and scrolls only while
+hovered. Its tooltip keeps the full title.
+
 The helper accepts only Wi-Fi, Bluetooth and notification actions. Its last submitted action/error
 is at `~/.local/state/dotfiles/native-menu/last-result.json`; success means the AX
 request was submitted. Notifications uses the macOS toggle; Wi-Fi and Bluetooth press their native icons.
