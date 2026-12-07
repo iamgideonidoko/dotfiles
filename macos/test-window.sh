@@ -18,12 +18,17 @@ if [ "$1" = query ]; then
   if [ "$2" = workspaces ]; then
     if [ "${3:-}" = --current ]; then
       printf '{"ok":true,"result":{"kind":"workspaces","payload":{"workspaces":[{"layout":"%s"}]}}}\n' "${TEST_LAYOUT:-dwindle}"
+    elif [ "${TEST_REFLOW:-0}" = 1 ]; then
+      current=true
+      [ ! -f "$TEST_LOG.reflow" ] || current=false
+      printf '{"ok":true,"result":{"payload":{"workspaces":[{"id":"saved","rawName":"4","display":{"id":"external"},"isVisible":true,"isCurrent":%s,"focusedWindowId":"ow_saved"}]}}}\n' "$current"
     else
       printf '%s\n' '{"ok":true,"result":{"payload":{"workspaces":[]}}}'
     fi
     exit
   fi
   if [ "$2" = displays ]; then
+    [ "${TEST_REFLOW:-0}" = 0 ] || touch "$TEST_LOG.reflow"
     printf '%s\n' '{"ok":true,"result":{"payload":{"displays":[]}}}'
     exit
   fi
@@ -147,4 +152,9 @@ if bash "$test_dir/window" toggle-bar-position; then
   exit 1
 fi
 [[ $(cat "$TEST_LOG") == "$before" ]]
+# A bar reflow can change only the current display, without changing visible views.
+printf 'return "overlappingMenuBar"\n' >"$shell_config"
+TEST_REFLOW=1 bash "$test_dir/window" toggle-bar-position
+[[ $(tail -n 1 "$TEST_LOG") == 'window navigate ow_saved' ]]
+[[ $(cat "$shell_config") == 'return "belowMenuBar"' ]]
 echo 'window helpers: OK'

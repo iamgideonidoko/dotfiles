@@ -109,7 +109,9 @@ Keep customizations in profile overrides or `shell/widgets/`.
 Hyper + S + B switches between overlapping and below the native menu bar through
 `dotfiles-window toggle-bar-position`. It edits the literal returned by
 `shell/bar-position.luau`, which the default profile requires. Space reserved for
-the bar and tiled window sizes may change. Profiles using the toggle must use this
+the bar and tiled window sizes may change. The toggle snapshots visible workspaces
+and restores the original focused window after 0.9's bar reflow, avoiding a jump
+to workspace 10 on the other display. Profiles using the toggle must use this
 same placement module.
 
 ```sh

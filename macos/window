@@ -17,6 +17,7 @@ case "${1:-}" in
   toggle-bar-position)
     [[ $# == 1 ]] || exit 64
     python3 - <<'PY'
+import json
 import os
 from pathlib import Path
 import re
@@ -24,6 +25,18 @@ import stat
 import subprocess
 import sys
 import tempfile
+import time
+
+def query(kind):
+    response = json.loads(subprocess.check_output(["omniwmctl", "query", kind, "--json"], text=True))
+    if not response.get("ok"):
+        sys.exit("Cannot snapshot the workspace views before changing the bar.")
+    return response["result"]["payload"]
+
+def focus_workspace(name):
+    result = subprocess.run(["omniwmctl", "workspace", "focus-name", name], text=True, capture_output=True)
+    if result.returncode and result.stdout.strip() != "ignored: no_change":
+        sys.exit(result.stderr or result.stdout or "Could not restore the workspace view.")
 
 config_home = os.environ.get('XDG_CONFIG_HOME', '')
 root = (Path(config_home) if config_home.startswith('/') else Path.home() / '.config') / 'omniwm'
@@ -36,6 +49,10 @@ position = match[3]
 target = 'belowMenuBar' if position == 'overlappingMenuBar' else 'overlappingMenuBar'
 updated = text[:match.start(3)] + target + text[match.end(3):]
 subprocess.run(['omniwmctl', 'ping'], check=True, stdout=subprocess.DEVNULL)
+workspaces = query("workspaces")["workspaces"]
+visible = {w["display"]["id"]: w for w in workspaces if w.get("isVisible")}
+active = next((w for w in workspaces if w.get("isCurrent")), None)
+
 with tempfile.NamedTemporaryFile(mode='w', dir=path.parent, delete=False) as temporary:
     replacement = Path(temporary.name)
     os.fchmod(temporary.fileno(), stat.S_IMODE(path.stat().st_mode))
@@ -44,6 +61,37 @@ try:
     os.replace(replacement, path)
 finally:
     replacement.unlink(missing_ok=True)
+# 0.9 can select workspace 10 while changing reserved display space. Wait for
+# the new bar geometry, then restore only display views changed by that reflow.
+deadline = time.monotonic() + 2
+while time.monotonic() < deadline:
+    displays = query("displays")["displays"]
+    ready = True
+    for display in displays:
+        for bar in display.get("barFrames", []):
+            top = display["frame"]["y"] + display["frame"]["height"]
+            inset = display.get("menuBarHeight", 0) if target == "belowMenuBar" else 0
+            ready &= abs(bar["y"] - (top - bar["height"] - inset)) < 2
+    if ready:
+        break
+    time.sleep(0.05)
+# macOS may report the new bar frame before its focus events have completed.
+time.sleep(0.25)
+after = query("workspaces")["workspaces"]
+current = {w["display"]["id"]: w["id"] for w in after if w.get("isVisible")}
+current_active = next((w["id"] for w in after if w.get("isCurrent")), None)
+changed = False
+last_restored = None
+for display, workspace in visible.items():
+    if current.get(display) != workspace["id"]:
+        focus_workspace(workspace["rawName"])
+        changed = True
+        last_restored = workspace["id"]
+if active and (changed or current_active != active["id"]):
+    if active.get("focusedWindowId"):
+        subprocess.run(["omniwmctl", "window", "navigate", active["focusedWindowId"]], check=True, stdout=subprocess.DEVNULL)
+    elif active["id"] != last_restored:
+        focus_workspace(active["rawName"])
 print(target)
 PY
     ;;
