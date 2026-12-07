@@ -44,7 +44,6 @@ show_spans = false
 [sandbox]
 auto_cleanup = true
 container_runtime = "docker"
-default_image = "ghcr.io/agent-of-empires/aoe-sandbox:latest"
 default_terminal_mode = "host"
 enabled_by_default = false
 environment = [
@@ -92,7 +91,6 @@ scratch_smart_rename = "inherit"
 session_id_poller_max_threads = 50
 show_activity_age = true
 show_diagnostics_pane = false
-show_session_colors = true
 show_shortcut_bar = false
 show_tips = false
 sidebar_position = "left"
@@ -108,23 +106,23 @@ yolo_mode_default = true
 [session.agent_command_override]
 codex = "env -u OPENAI_BASE_URL codex"
 
-[session.custom_agents]
-codex-economy = "env -u OPENAI_BASE_URL codex -p economy"
-codex-deep = "env -u OPENAI_BASE_URL codex -p deep"
-codex-work = "env -u OPENAI_BASE_URL codex -p work"
-codex-headroom = "env HEADROOM_MODE=cache HEADROOM_TELEMETRY=off HEADROOM_LOSSLESS=1 HEADROOM_NO_READ_LIFECYCLE=1 HEADROOM_DISABLE_KOMPRESS=1 HEADROOM_DISABLE_KOMPRESS_FALLBACK=1 headroom wrap codex --port 8788 --no-mcp --code-memory serena -- -p headroom"
+[session.agent_config_dir]
+codex-headroom = "~/.codex"
 
 [session.agent_detect_as]
-codex-economy = "codex"
 codex-deep = "codex"
-codex-work = "codex"
+codex-economy = "codex"
 codex-headroom = "codex"
+codex-work = "codex"
 
 [session.agent_execution_as]
 codex-headroom = "codex"
 
-[session.agent_config_dir]
-codex-headroom = "~/.codex"
+[session.custom_agents]
+codex-deep = "env -u OPENAI_BASE_URL codex -p deep"
+codex-economy = "env -u OPENAI_BASE_URL codex -p economy"
+codex-headroom = "env HEADROOM_MODE=cache HEADROOM_TELEMETRY=off HEADROOM_LOSSLESS=1 HEADROOM_NO_READ_LIFECYCLE=1 HEADROOM_DISABLE_KOMPRESS=1 HEADROOM_DISABLE_KOMPRESS_FALLBACK=1 headroom wrap codex --port 8788 --no-mcp --code-memory serena -- -p headroom"
+codex-work = "env -u OPENAI_BASE_URL codex -p work"
 
 [skills]
 auto_propagate = false
