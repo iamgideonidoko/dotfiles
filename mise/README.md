@@ -5,12 +5,13 @@ Both platforms link it to `~/.config/mise/config.toml`.
 
 ## Platform defaults
 
-Omarchy supplies bundled CLI defaults through `/etc/mise/conf.d/`. Leave those
-tools out of the shared config to preserve Omarchy's settings, including agent
-CLI automatic updates. Entries in the shared config override system defaults.
+Omarchy 4.6 manages Codex (`openai-codex`), GitHub CLI (`github-cli`), and OpenCode
+(`opencode`) as system packages. Keep them out of the shared mise config so mise
+shims do not take precedence over those packages. ghui is no longer supplied by
+Omarchy; its mise declaration belongs in the shared config for both platforms.
 
 On macOS, `symlink-macos.sh` also links `macos/mise/tools.toml` to
-`~/.config/mise/conf.d/tools.toml` for Codex, GitHub CLI, OpenCode, and ghui.
+`~/.config/mise/conf.d/tools.toml` for Codex, GitHub CLI, and OpenCode.
 That supplement is installed only on macOS.
 
 After pulling changes on macOS, run from the repository root:
@@ -23,10 +24,15 @@ make mise
 Add macOS CLI defaults to `macos/mise/tools.toml`. Add cross-platform tools and
 runtime pins to `mise/config.toml`.
 
+On an existing Omarchy installation, verify `openai-codex`, `github-cli`, and
+`opencode` are installed before removing any remaining user-level mise declarations
+for them. Install agents through Install > AI > CLI and GitHub CLI through
+Install > CLI > GitHub. Then run `mise reshim` to refresh the remaining mise shims.
+
 ## Updates
 
-Run `mise upgrade` on macOS to update tools that track `latest`.
-Omarchy manages automatic updates for its agent CLIs.
+Run `mise upgrade` on either platform to update mise-managed tools, including ghui.
+Run `omarchy update` on Omarchy to update its system packages, including agent CLIs.
 
 To inspect which config supplies each tool:
 
