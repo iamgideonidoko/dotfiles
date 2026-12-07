@@ -102,7 +102,7 @@ Hidden Bar needs macOS 27+. Focus borders are enabled at 2 points in Rosé Pine 
 
 OmniWM 0.9.0 uses IPC protocol 23; keep `omniwmctl` updated alongside the app.
 Edit `settings.luau` for window management and `shell/shell.luau` for the Rosé Pine
-bar. The old `settings.toml` is retained with your prior edits but is inactive.
+bar. The obsolete `settings.toml` has been removed; Git retains its history.
 Generated type definitions and managed `shell/default/` stay ignored in Git.
 Keep customizations in profile overrides or `shell/widgets/`.
 
