@@ -91,3 +91,6 @@ Pods/
 /omniwm/shell/default/
 /omniwm/shell/omniwm.d.luau
 /omniwm/shell/.luaurc
+
+/omniwm/omniwm-config.d.luau
+/omniwm/.luaurc

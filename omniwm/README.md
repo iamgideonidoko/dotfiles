@@ -42,7 +42,8 @@ mode hook is a no-op.
 | Alt + Space                         | Window/app/file/command palette                                     |
 | Ctrl + Alt + M                      | App menus at cursor                                                 |
 | Alt + Shift + ; / S                 | Ghostty / screenshot selection to clipboard                         |
-| Alt + left/right drag               | Move/resize windows; drop at center to swap, near an edge to insert |
+| Title-bar / edge drag               | Native move / resize; Option + edge drag resizes from center |
+| Option + Command + Z / Shift + Z    | Undo / redo layout changes |
 | Alt + Shift + O; Alt + grave accent | Overview / Quake terminal (currently disabled)                      |
 
 Caps Lock Hyper layers stay in [Karabiner](../karabiner/README.md). `wps` picks windows
@@ -81,9 +82,11 @@ Workspaces 1–10 start on Main. Move one to an external display before tiling t
 Number shortcuts are global; transfers reset to Home Monitor on restart/config reapply.
 Tab joining/extraction is available through the palette.
 
-Niri uses two visible containers, 49% default width, no automatic centering/looping,
-and no extra edge gaps. Width presets: ⅓, 49%, ⅔, full. The resize helper uses fixed
-5% steps, matching `niri.resizeStepPercent`.
+Niri fits up to two visible containers, with 49% default column width and a 3%
+Peripheral Vision peek. Strip ends stay on screen; widths survive unstacking and
+workspace display moves. There is no automatic centering or looping. Width presets
+are ⅓, 49%, ⅔ and full; keyboard resizing uses 5% steps. App minimum sizes still apply.
+Unified palette search and reopened-app window restoration are enabled.
 
 Focus follows the mouse. In Niri, only fully visible tiled windows receive hover
 focus, and hovering at screen edges does not navigate columns. Clicks, keyboard
@@ -92,24 +95,22 @@ navigation, Dwindle, and floating windows are unaffected by this restriction.
 ## Config and checks
 
 `~/.config/omniwm` links here: UI edits and upgrades change tracked settings, so review
-Git diffs. Keep runtime/clipboard state outside Git. The strict schema rejects missing
-required fields and unknown/duplicate actions; check Settings → Troubleshooting.
+Git diffs. Keep runtime/clipboard state outside Git. Luau settings reload on save; check
+Settings → Troubleshooting for configuration issues.
 Hidden Bar needs macOS 27+. Focus borders are enabled at 2 points in Rosé Pine Iris
 (`#C4A7E7`), with full opacity. Overview and Quake remain disabled.
 
-OmniWM 0.8.0 uses settings schema 5 and IPC protocol 22; keep `omniwmctl` updated
-alongside the app. OmniShell layout and appearance overrides belong in
-`shell/shell.toml`, under `profiles.default`; the profile currently selects Rosé Pine
-and orders shared controls like the native menu bar. Wi-Fi, Bluetooth and
-notifications use the native panels described below. The style's bar settings take precedence
-over matching keys in `settings.toml`. OmniWM manages `shell/default/` during upgrades;
-use profile overrides or ejected widget copies for customizations.
+OmniWM 0.9.0 uses IPC protocol 23; keep `omniwmctl` updated alongside the app.
+Edit `settings.luau` for window management and `shell/shell.luau` for the Rosé Pine
+bar. The old `settings.toml` is retained with your prior edits but is inactive.
+Generated type definitions and managed `shell/default/` stay ignored in Git.
+Keep customizations in profile overrides or `shell/widgets/`.
 
-Hyper + S + B switches the bar between overlapping and below the native menu bar
-through `dotfiles-window toggle-bar-position`. The shortcut keeps OmniShell visible
-while exposing native controls; reserved space and tiled window sizes can change.
-The active profile needs an explicit `workspaceBar.position` override in
-`shell/shell.toml` set to `overlappingMenuBar` or `belowMenuBar`.
+Hyper + S + B switches between overlapping and below the native menu bar through
+`dotfiles-window toggle-bar-position`. It edits the literal returned by
+`shell/bar-position.luau`, which the default profile requires. Space reserved for
+the bar and tiled window sizes may change. Profiles using the toggle must use this
+same placement module.
 
 ```sh
 python3 macos/test-window-manager.py
@@ -126,7 +127,7 @@ emulator reuse, bar placement, display reconnects, and login startup.
 
 [Configuration](https://omniwm.app/config/configuration/) ·
 [Compatibility](https://omniwm.app/help/known-limitations/) ·
-[v0.8.0 source](https://github.com/OmniNull/OmniWM/tree/v0.8.0)
+[v0.9.0 source](https://github.com/OmniNull/OmniWM/tree/v0.9.0)
 
 ## Native popouts
 

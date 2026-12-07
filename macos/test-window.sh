@@ -16,7 +16,15 @@ cat >"$test_dir/omniwmctl" <<'SH'
 if [ "$1" = query ]; then
   [ "${TEST_IPC_FAIL:-0}" = 0 ] || exit 3
   if [ "$2" = workspaces ]; then
-    printf '{"ok":true,"result":{"kind":"workspaces","payload":{"workspaces":[{"layout":"%s"}]}}}\n' "${TEST_LAYOUT:-dwindle}"
+    if [ "${3:-}" = --current ]; then
+      printf '{"ok":true,"result":{"kind":"workspaces","payload":{"workspaces":[{"layout":"%s"}]}}}\n' "${TEST_LAYOUT:-dwindle}"
+    else
+      printf '%s\n' '{"ok":true,"result":{"payload":{"workspaces":[]}}}'
+    fi
+    exit
+  fi
+  if [ "$2" = displays ]; then
+    printf '%s\n' '{"ok":true,"result":{"payload":{"displays":[]}}}'
     exit
   fi
   if [ -n "${TEST_WINDOWS:-}" ]; then
@@ -119,21 +127,21 @@ bash "$test_dir/window" previous
 [[ $(tail -n 1 "$TEST_LOG") == 'history previous' ]]
 export XDG_CONFIG_HOME="$test_dir/config"
 mkdir -p "$XDG_CONFIG_HOME/omniwm/shell"
-shell_config="$XDG_CONFIG_HOME/omniwm/shell/shell.toml"
-ln -s "$test_dir/shell-profile.toml" "$shell_config"
-printf '# Keep this comment.\n[profiles.default.workspaceBar]\nheight = 28\nposition = "overlappingMenuBar" # placement\n' >"$shell_config"
+shell_config="$XDG_CONFIG_HOME/omniwm/shell/bar-position.luau"
+ln -s "$test_dir/bar-position.luau" "$shell_config"
+printf -- '-- Keep this comment.\nreturn "overlappingMenuBar" -- placement\n' >"$shell_config"
 bash "$test_dir/window" toggle-bar-position
 [[ -L $shell_config ]]
-[[ $(cat "$shell_config") == $'# Keep this comment.\n[profiles.default.workspaceBar]\nheight = 28\nposition = "belowMenuBar" # placement' ]]
+[[ $(cat "$shell_config") == $'-- Keep this comment.\nreturn "belowMenuBar" -- placement' ]]
 bash "$test_dir/window" toggle-bar-position
-[[ $(cat "$shell_config") == $'# Keep this comment.\n[profiles.default.workspaceBar]\nheight = 28\nposition = "overlappingMenuBar" # placement' ]]
+[[ $(cat "$shell_config") == $'-- Keep this comment.\nreturn "overlappingMenuBar" -- placement' ]]
 before=$(cat "$TEST_LOG")
 if TEST_IPC_FAIL=1 bash "$test_dir/window" toggle-bar-position; then
   echo 'Failed IPC must fail the bar position toggle' >&2
   exit 1
 fi
-[[ $(cat "$shell_config") == $'# Keep this comment.\n[profiles.default.workspaceBar]\nheight = 28\nposition = "overlappingMenuBar" # placement' ]]
-printf '[profiles.default.workspaceBar]\nposition = "bottom"\n' >"$shell_config"
+[[ $(cat "$shell_config") == $'-- Keep this comment.\nreturn "overlappingMenuBar" -- placement' ]]
+printf 'return "bottom"\n' >"$shell_config"
 if bash "$test_dir/window" toggle-bar-position; then
   echo 'Unsupported bar position must not be replaced' >&2
   exit 1

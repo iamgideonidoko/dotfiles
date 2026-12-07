@@ -24,32 +24,17 @@ import stat
 import subprocess
 import sys
 import tempfile
-import tomllib
 
 config_home = os.environ.get('XDG_CONFIG_HOME', '')
 root = (Path(config_home) if config_home.startswith('/') else Path.home() / '.config') / 'omniwm'
-path = (root / 'shell/shell.toml').resolve(strict=True)
+path = (root / 'shell/bar-position.luau').resolve(strict=True)
 text = path.read_text()
-config = tomllib.loads(text)
-profile = config.get('profile', 'default')
-position = config.get('profiles', {}).get(profile, {}).get('workspaceBar', {}).get('position')
-if position not in ('overlappingMenuBar', 'belowMenuBar'):
-    sys.exit('Set the active shell profile bar position to overlappingMenuBar or belowMenuBar first.')
+match = re.fullmatch(r'(\s*(?:--[^\n]*\n\s*)*return\s+)(["\x27])(overlappingMenuBar|belowMenuBar)\2(\s*(?:--[^\n]*)?\s*)', text)
+if not match:
+    sys.exit('Set shell/bar-position.luau to return a literal overlappingMenuBar or belowMenuBar position.')
+position = match[3]
 target = 'belowMenuBar' if position == 'overlappingMenuBar' else 'overlappingMenuBar'
-lines = text.splitlines(keepends=True)
-in_section = False
-for index, line in enumerate(lines):
-    if line.lstrip().startswith('['):
-        in_section = line.strip() == f'[profiles.{profile}.workspaceBar]'
-    if in_section and re.match(r'^\s*position\s*=', line):
-        lines[index], count = re.subn(r'(["\x27])' + position + r'\1', f'"{target}"', line, count=1)
-        if count != 1:
-            sys.exit('Cannot safely update the bar position.')
-        break
-else:
-    sys.exit('Cannot find the active profile bar position line.')
-updated = ''.join(lines)
-tomllib.loads(updated)
+updated = text[:match.start(3)] + target + text[match.end(3):]
 subprocess.run(['omniwmctl', 'ping'], check=True, stdout=subprocess.DEVNULL)
 with tempfile.NamedTemporaryFile(mode='w', dir=path.parent, delete=False) as temporary:
     replacement = Path(temporary.name)
