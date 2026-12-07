@@ -131,24 +131,27 @@ emulator reuse, bar placement, display reconnects, and login startup.
 
 ## Native popouts
 
-Wi-Fi and Bluetooth open Apple's native panels; notifications toggles native
-Notification Center using Fn+N. Other widgets keep their existing popouts.
-Shared controls follow native icon order, but panel positions remain macOS-controlled.
-The notification button does not read OmniWM's notification database or show its count.
+Wi-Fi and Bluetooth left-clicks open Apple's panels. Wi-Fi right-click opens
+OmniShell's network list for joining networks (requires Location access).
+Notifications toggles native Notification Center using Fn+N. The new built-in
+`notifications center` action failed the live check here on 0.9.0, so this workaround
+remains. No notification database or Full Disk Access is needed for the bell.
+Other popouts stay unchanged; native panels remain positioned by macOS.
 
-`make omniwm` installs the helper, or run `make native-menu` separately. Building
-requires Xcode command-line tools. In **System Settings → Privacy & Security →
-Accessibility**, add and enable `~/Applications/Dotfiles Native Menu.app`.
-After a rebuild, remove and re-add the app if its permission stops working.
-Unchanged setup runs preserve the existing app and signature.
+`init.luau` exports the three native-menu commands to the shell and palette. They run
+`~/.local/bin/dotfiles-native-menu` without activating an application. `make omniwm`
+installs the helper; `make native-menu` rebuilds it separately using Xcode command-line
+tools. Only OmniWM's normal Accessibility grant is needed; there is no helper-app
+permission, URL registration, provider trust or System Events Automation grant.
+Unchanged setup runs reuse the binary. The previous `Dotfiles Native Menu.app`
+and its Accessibility entry can be removed after upgrading.
 
-The helper runs in the background without activating, preserving focus and cursor
-position. It only accepts these three controls; no provider trust or Automation
-grant is needed. Overrides live in `shell/widgets/`, outside managed `shell/default/`.
-Binaries, permissions and diagnostics stay outside Git. The last submitted action
-or error is at `~/.local/state/dotfiles/native-menu/last-result.json`; success means
-submission, not confirmation that a panel stayed open.
+Notification Center follows the display containing the keyboard-focused window,
+which can differ from the display where the bell was clicked. Focus a window on
+the desired display before clicking the bell. Empty external displays remain a
+limitation: the tested native actions and invisible focus anchors did not reliably
+target them. The helper does not move the pointer or change app focus.
 
-After granting permission, check all three buttons open native panels, remain
-interactive and close normally. To undo, remove the three widget overrides,
-`shell/lib/native-menu.luau` and the helper app after quitting it.
+The helper accepts only Wi-Fi, Bluetooth and notification actions. Its last submitted action/error
+is at `~/.local/state/dotfiles/native-menu/last-result.json`; success means the AX
+request was submitted. Notifications uses the macOS toggle; Wi-Fi and Bluetooth press their native icons.

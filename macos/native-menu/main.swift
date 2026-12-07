@@ -1,14 +1,11 @@
 import AppKit
 import ApplicationServices
 
-// URL requests name a fixed control; no commands, paths or settings are accepted.
 let identifiers = ["wifi": "com.apple.menuextra.wifi", "bluetooth": "com.apple.menuextra.bluetooth", "notifications": "com.apple.menuextra.clock"]
-func target(_ url: URL) -> String? {
-    guard url.scheme == "dotfiles-native-menu", let host = url.host,
-          identifiers[host] != nil, url.path.isEmpty || url.path == "/",
-          url.query == nil, url.fragment == nil, url.user == nil,
-          url.password == nil, url.port == nil else { return nil }
-    return host
+func target(_ arguments: [String]) -> String? {
+    guard arguments.count == 3, arguments[1] == "--toggle",
+          identifiers[arguments[2]] != nil else { return nil }
+    return arguments[2]
 }
 func attribute(_ element: AXUIElement, _ name: String) -> CFTypeRef? {
     var value: CFTypeRef?
@@ -33,7 +30,18 @@ func find(_ identifier: String) -> AXUIElement? {
     }
     return nil
 }
+func notificationShortcut() -> Bool {
+    guard let down = CGEvent(keyboardEventSource: nil, virtualKey: 45, keyDown: true),
+          let up = CGEvent(keyboardEventSource: nil, virtualKey: 45, keyDown: false) else { return false }
+    down.flags = .maskSecondaryFn
+    up.flags = .maskSecondaryFn
+    down.post(tap: .cghidEventTap)
+    up.post(tap: .cghidEventTap)
+    return true
+}
+
 func record(_ control: String, _ error: String?) {
+    if let error { fputs("Native menu: \(error)\n", stderr) }
     let directory = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".local/state/dotfiles/native-menu")
     do {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
@@ -41,52 +49,34 @@ func record(_ control: String, _ error: String?) {
         try JSONSerialization.data(withJSONObject: result, options: [.sortedKeys]).write(to: directory.appendingPathComponent("last-result.json"), options: .atomic)
     } catch { fputs("Native menu: could not save result: \(error)\n", stderr) }
 }
-@discardableResult func toggle(_ control: String, prompt: Bool) -> Bool {
+@discardableResult func toggle(_ control: String) -> Bool {
     guard let identifier = identifiers[control] else { record(control, "Unsupported control"); return false }
-    let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: prompt] as CFDictionary
-    guard AXIsProcessTrustedWithOptions(options) else {
-        record(control, "Enable Dotfiles Native Menu in System Settings > Privacy & Security > Accessibility, then click again.")
+    guard AXIsProcessTrusted() else {
+        record(control, "Enable OmniWM in System Settings > Privacy & Security > Accessibility.")
         return false
     }
     if control == "notifications" {
-        // Clock AXPress succeeds without opening Notification Center on macOS 27.2.
-        // Fn+N is Apple's native toggle and works while OmniShell overlaps the bar.
-        guard let down = CGEvent(keyboardEventSource: nil, virtualKey: 45, keyDown: true),
-              let up = CGEvent(keyboardEventSource: nil, virtualKey: 45, keyDown: false) else {
-            record(control, "Could not create Notification Center shortcut"); return false
-        }
-        down.flags = .maskSecondaryFn
-        up.flags = .maskSecondaryFn
-        down.post(tap: .cghidEventTap)
-        up.post(tap: .cghidEventTap)
-        record(control, nil)
-        return true
+        // shortcut: Fn+N follows keyboard focus, not the bell's display.
+        // Replace this when a reliable display-targeted native API is available.
+        let submitted = notificationShortcut()
+        record(control, submitted ? nil : "Could not send the Notification Center shortcut")
+        return submitted
     }
     guard let item = find(identifier) else { record(control, "Native menu item is missing or ambiguous"); return false }
     let result = AXUIElementPerformAction(item, kAXPressAction as CFString)
     record(control, result == .success ? nil : "Accessibility action failed: \(result.rawValue)")
     return result == .success
 }
-class Delegate: NSObject, NSApplicationDelegate {
-    func application(_ application: NSApplication, open urls: [URL]) {
-        for url in urls {
-            if let control = target(url) { toggle(control, prompt: true) }
-            else { record("invalid", "Invalid native menu URL") }
-        }
+if CommandLine.arguments == [CommandLine.arguments[0], "--self-test"] {
+    for control in identifiers.keys { precondition(target(["helper", "--toggle", control]) == control) }
+    for arguments in [["helper"], ["helper", "--toggle"], ["helper", "--toggle", "unknown"],
+                      ["helper", "--toggle", "wifi; exit"], ["helper", "--toggle", "wifi", "extra"]] {
+        precondition(target(arguments) == nil)
     }
-}
-if CommandLine.arguments.contains("--self-test") {
-    for control in identifiers.keys { precondition(target(URL(string: "dotfiles-native-menu://" + control)!) == control) }
-    for value in ["https://wifi", "dotfiles-native-menu://unknown", "dotfiles-native-menu://wifi/path", "dotfiles-native-menu://wifi?cmd=x", "dotfiles-native-menu://user@wifi", "dotfiles-native-menu://wifi:123", "dotfiles-native-menu://wifi#x"] {
-        precondition(target(URL(string: value)!) == nil)
-    }
-    print("Native menu URL validation passed")
-} else if CommandLine.arguments.count == 3, CommandLine.arguments[1] == "--toggle" {
-    exit(toggle(CommandLine.arguments[2], prompt: false) ? 0 : 1)
+    print("Native menu argument validation passed")
+} else if let control = target(CommandLine.arguments) {
+    exit(toggle(control) ? 0 : 1)
 } else {
-    let application = NSApplication.shared
-    application.setActivationPolicy(.prohibited)
-    let delegate = Delegate()
-    application.delegate = delegate
-    application.run()
+    fputs("Usage: dotfiles-native-menu --toggle wifi|bluetooth|notifications\n", stderr)
+    exit(64)
 }
