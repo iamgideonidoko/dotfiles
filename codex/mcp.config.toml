@@ -1,0 +1,7 @@
+[mcp_servers.vibe-annotations]
+transport = "http"
+url = "http://127.0.0.1:3846/mcp"
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest", "--extension"]

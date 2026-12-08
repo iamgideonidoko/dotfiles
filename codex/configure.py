@@ -18,16 +18,20 @@ PROFILES = ("economy", "deep", "work", "headroom")
 
 
 def configure(text):
+    managed = (ROOT / "mcp.config.toml").read_text()
+    managed_servers = tomllib.loads(managed)["mcp_servers"]
     sections = re.split(r"(?m)(?=^\[)", text)
     result = []
     for section in sections:
         header = section.splitlines()[0] if section else ""
         match = re.match(r"\[mcp_servers\.([\w-]+)(?:\.[^\]]+)?\]", header)
+        if match and match[1] in managed_servers:
+            continue
         if match and match[1] in ACADEMIC | OPTIONAL:
             section = "".join("# " + line if line.strip() else line
                               for line in section.splitlines(keepends=True))
         result.append(section)
-    updated = "".join(result)
+    updated = "".join(result).rstrip() + "\n\n" + managed.rstrip() + "\n"
     tomllib.loads(updated)
     return updated
 
@@ -57,6 +61,9 @@ def write(path, content, backup):
 def verify(home):
     config = tomllib.loads((home / ".codex/config.toml").read_text())
     servers = config.get("mcp_servers", {})
+    managed = tomllib.loads((ROOT / "mcp.config.toml").read_text())["mcp_servers"]
+    for name, settings in managed.items():
+        assert servers.get(name) == settings, f"Managed MCP differs: {name}"
     assert not ACADEMIC.intersection(servers), "Academic MCP registrations remain"
     assert not OPTIONAL.intersection(servers), "Optional MCPs should be commented out"
     hooks = json.loads((home / ".codex/hooks.json").read_text())

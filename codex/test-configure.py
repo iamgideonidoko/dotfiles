@@ -19,12 +19,17 @@ command = "integrity-mcp"
 HF_HUB_OFFLINE = "1"
 [mcp_servers.slack]
 url = "https://mcp.slack.com/mcp"
+[mcp_servers.playwright]
+command = "old-command"
+[mcp_servers.playwright.env]
+OLD_SETTING = "1"
 [plugins.documents]
 enabled = true
 '''
 updated = module.configure(source)
 data = tomllib.loads(updated)
-assert data["mcp_servers"] == {"serena": {"command": "uvx"}}
+managed = tomllib.loads((module.ROOT / "mcp.config.toml").read_text())["mcp_servers"]
+assert data["mcp_servers"] == {"serena": {"command": "uvx"}, **managed}
 assert data["plugins"]["documents"]["enabled"]
 assert data["model"] == "gpt-6.1-sol"
 assert '# [mcp_servers.aegis_integrity.env]' in updated
