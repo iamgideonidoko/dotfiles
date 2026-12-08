@@ -20,6 +20,13 @@ user configuration, comments out unused MCP registrations, installs RTK's Codex
 hook, and copies the optional profiles. Existing authentication, project trust,
 permission hooks, browser tools, and document plugins are preserved.
 
+Global Vibe Annotations and Playwright MCP settings are tracked in
+`mcp.config.toml`. Run `make agent-optimize` to apply them to
+`~/.codex/config.toml` for all Codex aliases. The updater replaces these two
+server registrations, preserves unrelated settings, and backs up changes.
+Playwright uses the installed Chrome extension; Vibe Annotations requires its
+local server on port 3846. Restart Codex sessions after applying changes.
+
 | Command | Shortcut | Purpose |
 | --- | --- | --- |
 | `codex` | `cx` | Direct Codex using the existing everyday model |
