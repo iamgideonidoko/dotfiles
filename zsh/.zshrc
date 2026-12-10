@@ -99,6 +99,11 @@ fi
 ##############################################################################
 # Keybindings
 bindkey -v
+if [[ "$OSTYPE" == linux* ]]; then
+  # Let Backspace erase text typed before returning to insert mode.
+  bindkey -M viins '^?' backward-delete-char
+  bindkey -M viins '^H' backward-delete-char
+fi
 bindkey '^p' history-search-backward
 bindkey '^n' history-search-forward
 bindkey '^[w' kill-region
