@@ -21,12 +21,12 @@ Package manager confirmation prompts remain enabled.
 
 Repository packages use the current local sync database. This command does not
 refresh repository databases or perform a full system upgrade. Use `omarchy update`
-for regular system upgrades. The target also runs `mise upgrade`, respecting configured version ranges and
-exact pins, then updates installed custom executors with an explicit update
+for regular system upgrades. The target also runs `mise upgrade`, respecting
+configured version ranges and exact pins, then updates installed custom executors with an explicit update
 command. It stops if an update fails.
 
 `executors.tsv` uses tab-separated name, verification command, installation
-command, and optional update command columns. AoE uses `aoe update`, Posting uses
+command, and optional update command columns. AoE uses `aoe update -y`, Posting uses
 `uv tool upgrade posting`, and GitHub extensions update individually. Entries
 without an update command (skills, Codex optimization, and AoE sounds) are skipped.
 

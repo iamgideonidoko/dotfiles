@@ -1,5 +1,5 @@
 # Name<TAB>verify command<TAB>install command<TAB>optional update command
-aoe	command -v aoe	curl -fsSL https://raw.githubusercontent.com/agent-of-empires/agent-of-empires/main/scripts/install.sh | bash	aoe update
+aoe	command -v aoe	curl -fsSL https://raw.githubusercontent.com/agent-of-empires/agent-of-empires/main/scripts/install.sh | bash	aoe update -y
 posting	command -v posting	uv tool install posting	uv tool upgrade posting
 agent skills	bash "$REPO_DIR/skills/install.sh" --check	make -C "$REPO_DIR" skills-install
 Codex optimization	make -s -C "$REPO_DIR" agent-verify >/dev/null 2>&1	make -C "$REPO_DIR" agent-optimize
