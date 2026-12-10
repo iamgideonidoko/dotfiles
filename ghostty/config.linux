@@ -18,3 +18,5 @@ mouse-hide-while-typing = true
 confirm-close-surface = always
 gtk-custom-css = ~/.config/gtk-4.0/gtk.css
 keybind = shift+insert=paste_from_clipboard
+# Codex accepts Meta+Enter as a newline, and tmux popups preserve it.
+keybind = shift+enter=text:\x1b\r
