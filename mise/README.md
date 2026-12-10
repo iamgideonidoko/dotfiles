@@ -31,7 +31,10 @@ Install > CLI > GitHub. Then run `mise reshim` to refresh the remaining mise shi
 
 ## Updates
 
-Run `mise upgrade` on either platform to update mise-managed tools, including ghui.
+Run `mise upgrade` on either platform to update mise-managed tools, including ghui,
+within configured version ranges. Exact pins remain unchanged.
+Use `mise upgrade <tool> --bump` deliberately to upgrade beyond a configured
+version and write the new version to the config.
 Run `omarchy update` on Omarchy to update its system packages, including agent CLIs.
 
 To inspect which config supplies each tool:
