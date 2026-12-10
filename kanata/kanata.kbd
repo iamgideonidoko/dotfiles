@@ -32,7 +32,7 @@
   c      (cmd-log none error /home/iamgideonidoko/dotfiles/kanata/window desktop google-chrome google-chrome.desktop)
   j      (cmd-log none error /home/iamgideonidoko/dotfiles/kanata/window desktop google-chrome google-chrome.desktop)
   g      (cmd-log none error /home/iamgideonidoko/dotfiles/kanata/window desktop com.mitchellh.ghostty com.mitchellh.ghostty.desktop)
-  f      (cmd-log none error /home/iamgideonidoko/dotfiles/kanata/window desktop org.gnome.Nautilus org.gnome.Nautilus.desktop)
+  f      (cmd-log none error /home/iamgideonidoko/dotfiles/kanata/window desktop folio folio.desktop)
   s      (cmd-log none error /home/iamgideonidoko/dotfiles/kanata/window desktop spotify spotify-launcher.desktop)
   d      (cmd-log none error /home/iamgideonidoko/dotfiles/kanata/window webapp dictionary "https://www.google.com/search?q=define%3A")
   n      (cmd-log none error /home/iamgideonidoko/dotfiles/kanata/window desktop obsidian obsidian.desktop)

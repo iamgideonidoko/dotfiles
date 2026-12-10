@@ -13,14 +13,15 @@ cat >"$test_dir/clients.json" <<'JSON'
   {"address":"0x50","class":"com.mitchellh.ghostty","pid":1,"workspace":{"id":2},"focusHistoryID":4},
   {"address":"0x60","class":"google-chrome","pid":2,"workspace":{"id":3},"focusHistoryID":5},
   {"address":"0x70","class":"TUI.tile","pid":1,"workspace":{"id":2},"focusHistoryID":6},
-  {"address":"0x80","class":"TUI.float","pid":1,"workspace":{"id":3},"focusHistoryID":7}
+  {"address":"0x80","class":"TUI.float","pid":1,"workspace":{"id":3},"focusHistoryID":7},
+  {"address":"0x90","class":"folio","pid":3,"workspace":{"id":2},"focusHistoryID":8}
 ]
 JSON
 cat >"$test_dir/hyprctl" <<'SH'
 #!/usr/bin/env bash
 set -euo pipefail
 case "$1" in
-  clients) cat "$TEST_WINDOW_DIR/clients.json" ;;
+  clients) jq 'map(.title //= "")' "$TEST_WINDOW_DIR/clients.json" ;;
   activewindow)
     jq --arg address "$(cat "$TEST_WINDOW_DIR/active")" \
       '.[] | select(.address == $address)' "$TEST_WINDOW_DIR/clients.json"
@@ -60,3 +61,17 @@ check next 0x40
 printf '0x70' >"$test_dir/active"
 check next 0x70
 printf 'window cycling: OK\n'
+
+"$window" desktop folio folio.desktop
+[[ $(cat "$test_dir/active") == 0x90 ]]
+cat >"$test_dir/setsid" <<'SH'
+#!/usr/bin/env bash
+printf '%s\n' "$@" >"$TEST_WINDOW_DIR/launch"
+SH
+chmod +x "$test_dir/setsid"
+jq 'map(select(.class != "folio"))' "$test_dir/clients.json" >"$test_dir/next.json"
+mv "$test_dir/next.json" "$test_dir/clients.json"
+"$window" desktop folio folio.desktop
+printf 'uwsm-app\n--\ngtk-launch\nfolio.desktop\n' >"$test_dir/expected-launch"
+cmp "$test_dir/expected-launch" "$test_dir/launch"
+printf 'file manager focus and launch: OK\n'

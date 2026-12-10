@@ -37,7 +37,7 @@ const layers: Record<string, Layer> = {
     c: desktop('google-chrome', 'google-chrome.desktop'),
     j: desktop('google-chrome', 'google-chrome.desktop'),
     g: desktop('com.mitchellh.ghostty', 'com.mitchellh.ghostty.desktop'),
-    f: desktop('org.gnome.Nautilus', 'org.gnome.Nautilus.desktop'),
+    f: desktop('folio', 'folio.desktop'),
     s: desktop('spotify', 'spotify-launcher.desktop'),
     d: webapp('dictionary', 'https://www.google.com/search?q=define%3A'),
     n: desktop('obsidian', 'obsidian.desktop'),
