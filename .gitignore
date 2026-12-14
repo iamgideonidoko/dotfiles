@@ -94,3 +94,5 @@ Pods/
 
 /omniwm/omniwm-config.d.luau
 /omniwm/.luaurc
+/omniwm/.backups/
+/omniwm/.install-*

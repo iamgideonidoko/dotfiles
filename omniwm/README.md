@@ -34,7 +34,7 @@ mode hook is a no-op.
 | Alt + 1–9 / 0                       | Workspace 1–9 / 10; add Shift to move window and follow             |
 | Alt + A                             | Previous active workspace                                           |
 | Alt + Enter / Tab                   | Toggle floating / switch floating–tiled focus                       |
-| Alt + F                             | Workspace fullscreen; add Shift for native macOS fullscreen         |
+| Alt + F                             | Tile fullscreen or float maximize/restore; add Shift for native fullscreen         |
 | Alt + /; Alt + .                    | Toggle Dwindle split / toggle Dwindle–Niri                          |
 | Alt + − / =                         | Shrink/grow Dwindle window or Niri column (Niri: 5% steps)          |
 | Alt + Shift + B                     | Balance sizes                                                       |
@@ -92,6 +92,13 @@ Focus follows the mouse. In Niri, only fully visible tiled windows receive hover
 focus, and hovering at screen edges does not navigate columns. Clicks, keyboard
 navigation, Dwindle, and floating windows are unaffected by this restriction.
 
+New Finder and Free Download Manager floats open centered at 875×600 points,
+clamped to their display's working area, through `floating.luau`. Placement runs
+only when a window opens; manual moves and resizes remain yours. Preview and LuLu
+keep their own sizes. OmniWM refuses frame changes to attached sheets; app minimum
+sizes can still prevent the requested size. Other automatically floating apps and
+manually toggled floats keep OmniWM's behavior.
+
 ## Config and checks
 
 `~/.config/omniwm` links here: UI edits and upgrades change tracked settings, so review
@@ -99,12 +106,19 @@ Git diffs. Keep runtime/clipboard state outside Git. Luau settings reload on sav
 Settings → Troubleshooting for configuration issues.
 Hidden Bar needs macOS 27+. Focus borders are enabled at 2 points in Rosé Pine Iris
 (`#C4A7E7`), with full opacity. Overview and Quake remain disabled.
+Borders draw above windows to avoid shadow dimming; Webex may react by opening its
+floating meeting window.
 
-OmniWM 0.9.0 uses IPC protocol 23; keep `omniwmctl` updated alongside the app.
+OmniWM 0.9.5 uses IPC protocol 25; keep `omniwmctl` updated alongside the app.
 Edit `settings.luau` for window management and `shell/shell.luau` for the Rosé Pine
 bar. The obsolete `settings.toml` has been removed; Git retains its history.
 Generated type definitions and managed `shell/default/` stay ignored in Git.
+Package backups (`.backups/`) and installation staging (`.install-*`) are ignored too.
 Keep customizations in profile overrides or `shell/widgets/`.
+
+The shell bar uses the `floating` window level so the revealed native menu bar can
+take clicks at overlapping placement. Hyper + S + B remains available for moving
+the shell bar below it.
 
 Hyper + S + B switches between overlapping and below the native menu bar through
 `dotfiles-window toggle-bar-position`. It edits the literal returned by
@@ -116,6 +130,7 @@ same placement module.
 
 ```sh
 python3 macos/test-window-manager.py
+lua omniwm/test-floating.lua
 python3 macos/test-window-history.py
 bash macos/test-window.sh
 python3 macos/window-manager.py --dry-run
@@ -129,7 +144,7 @@ emulator reuse, bar placement, display reconnects, and login startup.
 
 [Configuration](https://omniwm.app/config/configuration/) ·
 [Compatibility](https://omniwm.app/help/known-limitations/) ·
-[v0.9.0 source](https://github.com/OmniNull/OmniWM/tree/v0.9.0)
+[v0.9.5 source](https://github.com/OmniNull/OmniWM/tree/v0.9.5)
 
 ## Native popouts
 
