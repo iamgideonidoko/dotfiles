@@ -45,6 +45,9 @@ show_spans = false
 
 [logging.targets]
 
+[mcp]
+enabled = false
+
 [sandbox]
 auto_cleanup = true
 container_runtime = "docker"
@@ -64,7 +67,7 @@ volume_ignores = []
 volume_ignores_strategy = "anonymous"
 
 [session]
-agent_status_hooks = true
+agent_hooks = true
 auto_resume_on_restart = true
 auto_stop_idle_secs = 0
 click_action = "live_send"
@@ -74,7 +77,6 @@ conversation_summary = false
 default_attach_mode = "live_send"
 default_tool = "codex"
 delete_to_trash = true
-favorites_first = true
 host_tab_title = true
 inherit_host_environment = false
 live_send_exit_chord = "C-q"
@@ -89,7 +91,6 @@ pre_trust_agent_folders = true
 prevent_sleep_idle_grace_minutes = 15
 prevent_sleep_when_active = true
 preview_link_prefixes = []
-restart_wake_message = "wake up: pick up what you were doing"
 row_tag = "branch"
 scratch_smart_rename = "inherit"
 session_id_poller_max_threads = 50
@@ -135,12 +136,6 @@ auto_propagate = false
 browser_enabled = true
 browser_volume = 1.0
 enabled = true
-on_approval = "gem.wav"
-on_error = "error.wav"
-on_idle = "idle.wav"
-on_running = "start.wav"
-on_start = "start.wav"
-on_waiting = "waiting.wav"
 server_enabled = true
 server_volume = 1.5
 
@@ -186,7 +181,6 @@ auto_update_plugins = false
 update_check_mode = "notify"
 
 [web]
-mcp_enabled = false
 notifications_enabled = true
 notify_on_error = true
 notify_on_idle = false
