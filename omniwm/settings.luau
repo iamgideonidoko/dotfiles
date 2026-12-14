@@ -673,7 +673,7 @@ local settings: OmniWMSettings = {
             id = "moveWindowToMonitor.down",
         },
         {
-            binding = "Option+F",
+            binding = "Unassigned",
             id = "toggleFullscreen",
         },
         {

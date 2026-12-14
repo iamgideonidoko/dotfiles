@@ -12,3 +12,5 @@ for _, control in { "wifi", "bluetooth", "notifications" } do
         end)
     end, { fromWidgets = true })
 end
+
+require("./floating")(omniwm)
