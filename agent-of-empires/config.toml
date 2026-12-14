@@ -30,6 +30,10 @@ split_view = false
 
 [host_hooks]
 
+[keybinds]
+# Ghostty sends Shift+Enter as Alt+Enter.
+activate-alt = ["M-Enter"]
+
 [logging]
 default_level = "info"
 file_path = "debug.log"
