@@ -117,6 +117,7 @@ local settings: OmniWMSettings = {
         tabRailAppIcons = true,
     },
     borders = {
+        aboveWindows = true,
         color = {
             alpha = 1,
             blue = 0.9058823529411765,
