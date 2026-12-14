@@ -37,7 +37,7 @@ return {
             workspaceBar = {
                 height = 28,
                 position = require("./bar-position"),
-                windowLevel = "floating",
+                windowLevel = "popup",
             },
         },
     },

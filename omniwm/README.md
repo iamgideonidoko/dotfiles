@@ -116,9 +116,8 @@ Generated type definitions and managed `shell/default/` stay ignored in Git.
 Package backups (`.backups/`) and installation staging (`.install-*`) are ignored too.
 Keep customizations in profile overrides or `shell/widgets/`.
 
-The shell bar uses the `floating` window level so the revealed native menu bar can
-take clicks at overlapping placement. Hyper + S + B remains available for moving
-the shell bar below it.
+The shell bar uses the `popup` window level to stay above the native menu bar
+at overlapping placement. Use Hyper + S + B to move the shell bar below it.
 
 Hyper + S + B switches between overlapping and below the native menu bar through
 `dotfiles-window toggle-bar-position`. It edits the literal returned by
