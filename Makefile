@@ -9,7 +9,7 @@ VIMIUM_OPTION_PATH ?= ~/Downloads/vimium-options.json
 # │ GENERAL / AGNOSTIC │
 # ╰────────────────────╯
 
-.PHONY: noop gh-extensions skills-export skills-install aoe spicetify vimium-options stylus kanata mise agent-config agent-optimize agent-verify
+.PHONY: noop gh-extensions skills-export skills-install spicetify vimium-options stylus kanata mise agent-config agent-optimize agent-verify
 
 noop:
 	@:
@@ -22,9 +22,6 @@ skills-export:
 
 skills-install:
 	SKILL_AGENTS="$(SKILL_AGENTS)" bash skills/install.sh
-
-aoe:
-	aoe sounds install
 
 spicetify:
 	# Sign in to Spotify first. First run backs up Spotify; later runs apply the theme.
