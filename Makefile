@@ -24,10 +24,10 @@ skills-install:
 	SKILL_AGENTS="$(SKILL_AGENTS)" bash skills/install.sh
 
 spicetify:
-	# Sign in to Spotify first. First run backs up Spotify; later runs apply the theme.
+	# Sign in to Spotify first. Create a fresh backup when Spotify has been updated.
 	spicetify config current_theme RosePine color_scheme Main inject_css 1 replace_colors 1
 	@if grep -q '^\[Backup\]$$' "$$(spicetify -c)"; then \
-		spicetify apply; \
+		spicetify apply || spicetify backup apply; \
 	else \
 		spicetify backup apply; \
 	fi
