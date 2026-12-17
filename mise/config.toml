@@ -4,6 +4,6 @@ node = { version = "24.18.0", postinstall = "corepack enable" }
 python = "3.15.3"
 go = "1.27.5"
 rust = "1.100.1"
-"npm:skills" = "1.5.22"
+"npm:skills" = "1.11.0"
 "npm:localtunnel" = "latest"
 ghui = "0.9.1"
