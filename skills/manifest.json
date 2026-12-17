@@ -5,16 +5,38 @@
   ],
   "skills": [
     {
-      "name": "canvas-design",
-      "source": "anthropics/skills"
-    },
-    {
       "name": "design-taste-frontend",
       "source": "Leonxlnx/taste-skill"
     },
     {
+      "name": "motion-design",
+      "source": "LottieFiles/motion-design-skill"
+    },
+    {
+      "name": "video-to-superprompt",
+      "source": "MengTo/Skills",
+      "installSource": "https://github.com/MengTo/Skills/tree/main/agent-skills/codex/video-to-superprompt"
+    },
+    {
+      "name": "web-technique-to-skill",
+      "source": "MengTo/Skills",
+      "installSource": "https://github.com/MengTo/Skills/tree/main/agent-skills/codex/web-technique-to-skill"
+    },
+    {
+      "name": "canvas-design",
+      "source": "anthropics/skills"
+    },
+    {
+      "name": "humanizer",
+      "source": "blader/humanizer"
+    },
+    {
       "name": "ponytail",
       "source": "dietrichgebert/ponytail"
+    },
+    {
+      "name": "emil-design-eng",
+      "source": "emilkowalski/skills"
     },
     {
       "name": "refactor",
@@ -22,20 +44,8 @@
       "installSource": "https://raw.githubusercontent.com/github/awesome-copilot/main/skills/refactor/SKILL.md"
     },
     {
-      "name": "caveman",
-      "source": "juliusbrussee/caveman"
-    },
-    {
-      "name": "impeccable",
-      "source": "pbakaus/impeccable"
-    },
-    {
-      "name": "find-skills",
-      "source": "vercel-labs/skills"
-    },
-    {
-      "name": "emil-design-eng",
-      "source": "emilkowalski/skills"
+      "name": "fixing-motion-performance",
+      "source": "ibelick/ui-skills"
     },
     {
       "name": "better-typography",
@@ -50,19 +60,23 @@
       "source": "jakubkrehel/skills"
     },
     {
-      "name": "fixing-motion-performance",
-      "source": "ibelick/ui-skills"
+      "name": "caveman",
+      "source": "juliusbrussee/caveman"
     },
     {
-      "name": "motion-design",
-      "source": "LottieFiles/motion-design-skill"
+      "name": "logo-design",
+      "source": "kaankiziltug/logo-design-skill"
     },
     {
-      "name": "vercel-react-best-practices",
-      "source": "vercel-labs/agent-skills"
+      "name": "impeccable",
+      "source": "pbakaus/impeccable"
     },
     {
       "name": "vercel-composition-patterns",
+      "source": "vercel-labs/agent-skills"
+    },
+    {
+      "name": "vercel-react-best-practices",
       "source": "vercel-labs/agent-skills"
     },
     {
@@ -70,22 +84,8 @@
       "source": "vercel-labs/agent-skills"
     },
     {
-      "name": "video-to-superprompt",
-      "source": "MengTo/Skills",
-      "installSource": "https://github.com/MengTo/Skills/tree/main/agent-skills/codex/video-to-superprompt"
-    },
-    {
-      "name": "web-technique-to-skill",
-      "source": "MengTo/Skills",
-      "installSource": "https://github.com/MengTo/Skills/tree/main/agent-skills/codex/web-technique-to-skill"
-    },
-    {
-      "name": "humanizer",
-      "source": "blader/humanizer"
-    },
-    {
-      "name": "logo-design",
-      "source": "kaankiziltug/logo-design-skill"
+      "name": "find-skills",
+      "source": "vercel-labs/skills"
     }
   ]
 }

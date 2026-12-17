@@ -15,8 +15,14 @@ fi
 
 mise exec -- skills list --global --json |
   jq --slurpfile existing "$existing_manifest" '
-    ($existing[0].skills // [] | map(select(.installSource != null)) | map({key: .name, value: .installSource}) | from_entries) as $overrides |
-    {version: 1, agents: ($existing[0].agents // ["codex"]), skills: [.[] | select(.source != null) | {name, source} + (if $overrides[.name] then {installSource: $overrides[.name]} else {} end)] | sort_by(.source, .name)}
+    ($existing[0].skills // [] | INDEX(.name)) as $previous |
+    ([
+      .[] | $previous[.name] as $entry |
+      {name, source: (.source // $entry.source)} | select(.source != null) |
+      if $entry.installSource then . + {installSource: $entry.installSource} else . end
+    ] | INDEX(.name)) as $exported |
+    {version: 1, agents: ($existing[0].agents // ["codex"]),
+      skills: ($previous + $exported | [.[]] | sort_by(.source, .name))}
   ' > "$temp_manifest"
 
 mv "$temp_manifest" "$manifest"
