@@ -99,6 +99,11 @@ local settings: OmniWMSettings = {
             id = "2A6EBF06-7E38-5FCB-8916-CC42EDE3DFA1",
             layout = "float",
         },
+        {
+            bundleId = "com.apple.QuickTimePlayerX",
+            id = "A459929E-950D-4D84-936E-C5FB85455572",
+            layout = "float",
+        },
     },
     appTheming = {
         custom = {},
